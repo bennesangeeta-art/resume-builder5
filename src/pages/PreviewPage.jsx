@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import ResumePreview from '../components/ResumePreview';
 import TemplateSelector from '../components/TemplateSelector';
+import ExportControls from '../components/ExportControls';
 import { loadResumeData } from '../utils/storage';
 import { loadTemplatePreference } from '../utils/templates';
 import './PreviewPage.css';
@@ -82,6 +83,9 @@ function PreviewPage() {
             onTemplateChange={setSelectedTemplate}
           />
         </div>
+        
+        {/* Export Controls */}
+        <ExportControls resumeData={resumeData} />
         
         <div className="preview-page-content">
           <div className="preview-sheet">

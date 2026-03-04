@@ -44,6 +44,102 @@
   padding-bottom: 4px;
 }
 
+/* Print Styles */
+@media print {
+  /* Hide non-resume elements */
+  .navbar,
+  .template-selector,
+  .ats-score-meter,
+  .improvement-panel,
+  .export-controls,
+  .builder-page,
+  .form-column,
+  .preview-column,
+  .proof-page,
+  .home-page,
+  button,
+  nav {
+    display: none !important;
+  }
+
+  /* Force white background */
+  body, html {
+    background: #ffffff !important;
+  }
+
+  .resume-preview {
+    min-height: auto;
+    color: #000000;
+    width: 100%;
+    max-width: none;
+  }
+
+  .preview-wrapper,
+  .preview-sheet,
+  .preview-page-content {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Remove all template-specific backgrounds */
+  .resume-template-modern .resume-header {
+    background: #ffffff !important;
+    padding: 16px 0;
+  }
+
+  .resume-template-modern .section-title {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0;
+    border-bottom: 2px solid #000000;
+  }
+
+  /* Ensure consistent spacing */
+  .resume-section {
+    page-break-inside: avoid;
+    margin-bottom: 16pt;
+  }
+
+  .resume-entry {
+    page-break-inside: avoid;
+  }
+
+  /* Prevent orphans in bullets */
+  .entry-description {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Clean margins */
+  .resume-preview {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Force black text */
+  * {
+    color: #000000 !important;
+    background: transparent !important;
+  }
+
+  /* Adjust font sizes for print */
+  .resume-name {
+    font-size: 18pt;
+  }
+
+  .section-title {
+    font-size: 12pt;
+  }
+
+  .resume-text,
+  .resume-contact,
+  .entry-description {
+    font-size: 10pt;
+  }
+}
+
 
 .empty-state {
   display: flex;
@@ -143,4 +239,40 @@
   font-size: 14px;
   line-height: 1.8;
   color: #333333;
+}
+
+/* Layout Precision */
+.resume-preview {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.resume-contact,
+.resume-links {
+  word-break: break-word;
+}
+
+.entry-description {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Prevent text overflow in all sections */
+.resume-section {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Consistent spacing scale */
+.resume-header {
+  margin-bottom: 24px;
+}
+
+.resume-section + .resume-section {
+  margin-top: 24px;
+}
+
+.resume-entry + .resume-entry {
+  margin-top: 16px;
 }

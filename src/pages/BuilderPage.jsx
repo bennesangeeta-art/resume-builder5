@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import ResumePreview from '../components/ResumePreview';
 import ATSScoreMeter from '../components/ATSScoreMeter';
 import TemplateSelector from '../components/TemplateSelector';
+import ExportControls from '../components/ExportControls';
 import { saveResumeData, loadResumeData } from '../utils/storage';
 import { loadTemplatePreference } from '../utils/templates';
 import './BuilderPage.css';
@@ -403,6 +404,9 @@ function BuilderPage() {
             currentTemplate={selectedTemplate}
             onTemplateChange={setSelectedTemplate}
           />
+          
+          {/* Export Controls */}
+          <ExportControls resumeData={resumeData} />
           
           {/* ATS Score Meter */}
           <ATSScoreMeter resumeData={resumeData} />
