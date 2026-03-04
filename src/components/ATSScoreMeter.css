@@ -1,0 +1,112 @@
+.ats-score-meter {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.score-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0;
+}
+
+.score-badge {
+  display: flex;
+  align-items: baseline;
+  padding: 6px 12px;
+  border: 2px solid;
+  border-radius: 6px;
+  background: #f9f9f9;
+}
+
+.score-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-max {
+  font-size: 14px;
+  color: #666666;
+  margin-left: 4px;
+}
+
+.score-meter-bar {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.score-meter-fill {
+  height: 100%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+  border-radius: 4px;
+}
+
+.score-labels {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.label-current {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.suggestions-section {
+  border-top: 1px solid #e5e5e5;
+  padding-top: 16px;
+}
+
+.suggestions-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 12px 0;
+}
+
+.suggestions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.bullet {
+  color: #db6d28;
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.success-message {
+  color: #238636;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  padding: 12px;
+  background: rgba(35, 134, 54, 0.1);
+  border-radius: 6px;
+}

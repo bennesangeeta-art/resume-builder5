@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import ResumePreview from '../components/ResumePreview';
+import { loadResumeData } from '../utils/storage';
 import './PreviewPage.css';
 
 const sampleData = {
@@ -48,8 +49,9 @@ function PreviewPage() {
   const [resumeData, setResumeData] = useState(null);
 
   useEffect(() => {
-    // Load sample data for preview page
-    setResumeData(sampleData);
+    // Load from localStorage first, fallback to sample data
+    const stored = loadResumeData();
+    setResumeData(stored || sampleData);
   }, []);
 
   if (!resumeData) {
@@ -65,7 +67,7 @@ function PreviewPage() {
       <div className="preview-page-container">
         <div className="preview-page-header">
           <h1>Resume Preview</h1>
-          <p>Clean, professional layout ready for printing</p>
+          <p>Your saved resume with clean, professional layout</p>
         </div>
         <div className="preview-page-content">
           <div className="preview-sheet">

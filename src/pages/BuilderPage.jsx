@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ResumePreview from '../components/ResumePreview';
+import ATSScoreMeter from '../components/ATSScoreMeter';
+import { saveResumeData, loadResumeData } from '../utils/storage';
 import './BuilderPage.css';
 
 const sampleData = {
@@ -45,23 +47,32 @@ const sampleData = {
 };
 
 function BuilderPage() {
-  const [resumeData, setResumeData] = useState({
-    personalInfo: {
-      name: '',
-      email: '',
-      phone: '',
-      location: ''
-    },
-    summary: '',
-    education: [],
-    experience: [],
-    projects: [],
-    skills: [],
-    links: {
-      github: '',
-      linkedin: ''
-    }
+  const [resumeData, setResumeData] = useState(() => {
+    // Load from localStorage on mount
+    const stored = loadResumeData();
+    return stored || {
+      personalInfo: {
+        name: '',
+        email: '',
+        phone: '',
+        location: ''
+      },
+      summary: '',
+      education: [],
+      experience: [],
+      projects: [],
+      skills: [],
+      links: {
+        github: '',
+        linkedin: ''
+      }
+    };
   });
+
+  // Auto-save to localStorage whenever resumeData changes
+  useEffect(() => {
+    saveResumeData(resumeData);
+  }, [resumeData]);
 
   const handlePersonalInfoChange = (field, value) => {
     setResumeData(prev => ({
@@ -375,11 +386,15 @@ function BuilderPage() {
           </section>
         </div>
 
-        {/* Right Column - Live Preview */}
+        {/* Right Column - Live Preview + ATS Score */}
         <div className="preview-column">
           <div className="preview-header">
-            <h3>Live Preview</h3>
+            <h3>ATS Score & Preview</h3>
           </div>
+          
+          {/* ATS Score Meter */}
+          <ATSScoreMeter resumeData={resumeData} />
+          
           <div className="preview-wrapper">
             <ResumePreview data={resumeData} />
           </div>

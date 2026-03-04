@@ -166,10 +166,13 @@
   position: sticky;
   top: 96px;
   height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .preview-header {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .preview-header h3 {
