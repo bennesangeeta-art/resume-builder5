@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import ResumePreview from '../components/ResumePreview';
+import TemplateSelector from '../components/TemplateSelector';
 import { loadResumeData } from '../utils/storage';
+import { loadTemplatePreference } from '../utils/templates';
 import './PreviewPage.css';
 
 const sampleData = {
@@ -47,6 +49,9 @@ const sampleData = {
 
 function PreviewPage() {
   const [resumeData, setResumeData] = useState(null);
+  const [selectedTemplate, setSelectedTemplate] = useState(() => {
+    return loadTemplatePreference();
+  });
 
   useEffect(() => {
     // Load from localStorage first, fallback to sample data
@@ -69,9 +74,21 @@ function PreviewPage() {
           <h1>Resume Preview</h1>
           <p>Your saved resume with clean, professional layout</p>
         </div>
+        
+        {/* Template Selector */}
+        <div style={{ marginBottom: '24px' }}>
+          <TemplateSelector 
+            currentTemplate={selectedTemplate}
+            onTemplateChange={setSelectedTemplate}
+          />
+        </div>
+        
         <div className="preview-page-content">
           <div className="preview-sheet">
-            <ResumePreview data={resumeData} />
+            <ResumePreview 
+              data={resumeData} 
+              template={selectedTemplate}
+            />
           </div>
         </div>
       </div>

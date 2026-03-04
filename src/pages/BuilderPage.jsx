@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import ResumePreview from '../components/ResumePreview';
 import ATSScoreMeter from '../components/ATSScoreMeter';
+import TemplateSelector from '../components/TemplateSelector';
 import { saveResumeData, loadResumeData } from '../utils/storage';
+import { loadTemplatePreference } from '../utils/templates';
 import './BuilderPage.css';
 
 const sampleData = {
@@ -67,6 +69,10 @@ function BuilderPage() {
         linkedin: ''
       }
     };
+  });
+
+  const [selectedTemplate, setSelectedTemplate] = useState(() => {
+    return loadTemplatePreference();
   });
 
   // Auto-save to localStorage whenever resumeData changes
@@ -392,11 +398,20 @@ function BuilderPage() {
             <h3>ATS Score & Preview</h3>
           </div>
           
+          {/* Template Selector */}
+          <TemplateSelector 
+            currentTemplate={selectedTemplate}
+            onTemplateChange={setSelectedTemplate}
+          />
+          
           {/* ATS Score Meter */}
           <ATSScoreMeter resumeData={resumeData} />
           
           <div className="preview-wrapper">
-            <ResumePreview data={resumeData} />
+            <ResumePreview 
+              data={resumeData} 
+              template={selectedTemplate}
+            />
           </div>
         </div>
       </div>

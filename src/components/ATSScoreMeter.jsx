@@ -1,4 +1,5 @@
 import { calculateATSScore, getScoreLabel, getScoreColor } from '../utils/atsCalculator';
+import ImprovementPanel from './ImprovementPanel';
 import './ATSScoreMeter.css';
 
 function ATSScoreMeter({ resumeData }) {
@@ -59,6 +60,9 @@ function ATSScoreMeter({ resumeData }) {
           ✓ Your resume is optimized for ATS!
         </div>
       )}
+
+      {/* Improvement Panel */}
+      <ImprovementPanel resumeData={resumeData} />
     </div>
   );
 }

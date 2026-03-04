@@ -1,0 +1,70 @@
+.improvement-panel {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.improvement-panel.success {
+  background: rgba(35, 134, 54, 0.05);
+  border-color: #238636;
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 16px 0;
+}
+
+.improvements-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.improvement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.5;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.improvement-item:last-child {
+  border-bottom: none;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.text {
+  flex: 1;
+}
+
+.success-icon {
+  font-size: 24px;
+  color: #238636;
+  margin-bottom: 8px;
+}
+
+.success-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #238636;
+}

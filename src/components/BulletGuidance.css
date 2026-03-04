@@ -1,0 +1,29 @@
+.bullet-guidance {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: #fff9e6;
+  border-left: 3px solid #d29922;
+  border-radius: 4px;
+}
+
+.guidance-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #665c00;
+  line-height: 1.4;
+}
+
+.guidance-item + .guidance-item {
+  margin-top: 4px;
+}
+
+.guidance-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.guidance-text {
+  font-weight: 500;
+}

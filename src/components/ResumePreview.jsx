@@ -1,6 +1,8 @@
+import { getTemplateClass } from '../utils/templates';
+import BulletGuidance from './BulletGuidance';
 import './ResumePreview.css';
 
-function ResumePreview({ data }) {
+function ResumePreview({ data, template = 'classic' }) {
   const isEmpty = !data.personalInfo.name && 
                   !data.summary && 
                   data.education.length === 0 &&
@@ -20,7 +22,7 @@ function ResumePreview({ data }) {
   }
 
   return (
-    <div className="resume-preview">
+    <div className={`resume-preview ${getTemplateClass(template)}`}>
       {/* Header */}
       <div className="resume-header">
         {data.personalInfo.name && (
@@ -85,7 +87,10 @@ function ResumePreview({ data }) {
               </div>
               <div className="entry-company">{exp.company}</div>
               {exp.description && (
-                <p className="entry-description">{exp.description}</p>
+                <>
+                  <p className="entry-description">{exp.description}</p>
+                  <BulletGuidance text={exp.description} />
+                </>
               )}
             </div>
           ))}
@@ -100,7 +105,10 @@ function ResumePreview({ data }) {
             <div key={index} className="resume-entry">
               <div className="entry-name">{proj.name}</div>
               {proj.description && (
-                <p className="entry-description">{proj.description}</p>
+                <>
+                  <p className="entry-description">{proj.description}</p>
+                  <BulletGuidance text={proj.description} />
+                </>
               )}
             </div>
           ))}
