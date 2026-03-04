@@ -1,0 +1,108 @@
+.resume-preview,
+.resume-preview-empty {
+  min-height: 600px;
+}
+
+.resume-preview {
+  color: #000000;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  text-align: center;
+  color: #999999;
+}
+
+.empty-state p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* Resume Structure */
+.resume-header {
+  border-bottom: 2px solid #000000;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.resume-name {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.resume-contact,
+.resume-links {
+  font-size: 13px;
+  color: #333333;
+}
+
+.resume-section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 12px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.resume-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333333;
+  margin: 0;
+}
+
+.resume-entry {
+  margin-bottom: 16px;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+
+.entry-position,
+.entry-degree,
+.entry-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.entry-duration,
+.entry-year {
+  font-size: 13px;
+  color: #666666;
+}
+
+.entry-company,
+.entry-school {
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.entry-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333333;
+  margin: 8px 0 0 0;
+}
+
+.skills-list {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333333;
+}

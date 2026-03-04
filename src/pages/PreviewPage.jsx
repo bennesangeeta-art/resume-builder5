@@ -1,0 +1,80 @@
+import { useState, useEffect } from 'react';
+import ResumePreview from '../components/ResumePreview';
+import './PreviewPage.css';
+
+const sampleData = {
+  personalInfo: {
+    name: 'John Doe',
+    email: 'john.doe@email.com',
+    phone: '(555) 123-4567',
+    location: 'San Francisco, CA'
+  },
+  summary: 'Experienced software engineer with 5+ years of experience in building scalable web applications. Passionate about creating clean, efficient code and delivering exceptional user experiences.',
+  education: [
+    {
+      degree: 'Bachelor of Science in Computer Science',
+      school: 'University of California, Berkeley',
+      year: '2018'
+    }
+  ],
+  experience: [
+    {
+      position: 'Senior Software Engineer',
+      company: 'Tech Company Inc.',
+      duration: '2020 - Present',
+      description: 'Led development of microservices architecture serving 1M+ users'
+    },
+    {
+      position: 'Software Engineer',
+      company: 'StartupXYZ',
+      duration: '2018 - 2020',
+      description: 'Built full-stack web applications using React and Node.js'
+    }
+  ],
+  projects: [
+    {
+      name: 'E-commerce Platform',
+      description: 'Built a complete e-commerce solution with payment integration'
+    }
+  ],
+  skills: ['JavaScript', 'React', 'Node.js', 'Python', 'AWS'],
+  links: {
+    github: 'github.com/johndoe',
+    linkedin: 'linkedin.com/in/johndoe'
+  }
+};
+
+function PreviewPage() {
+  const [resumeData, setResumeData] = useState(null);
+
+  useEffect(() => {
+    // Load sample data for preview page
+    setResumeData(sampleData);
+  }, []);
+
+  if (!resumeData) {
+    return (
+      <div className="preview-page">
+        <div className="loading-state">Loading...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="preview-page">
+      <div className="preview-page-container">
+        <div className="preview-page-header">
+          <h1>Resume Preview</h1>
+          <p>Clean, professional layout ready for printing</p>
+        </div>
+        <div className="preview-page-content">
+          <div className="preview-sheet">
+            <ResumePreview data={resumeData} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default PreviewPage;

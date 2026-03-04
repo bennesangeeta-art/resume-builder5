@@ -1,0 +1,47 @@
+.preview-page {
+  background: #f5f5f5;
+  min-height: calc(100vh - 64px);
+  padding: 48px 24px;
+}
+
+.preview-page-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.preview-page-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.preview-page-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 8px 0;
+}
+
+.preview-page-header p {
+  font-size: 16px;
+  color: #666666;
+  margin: 0;
+}
+
+.preview-page-content {
+  background: #ffffff;
+  padding: 48px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.preview-sheet {
+  max-width: 100%;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  font-size: 16px;
+  color: #666666;
+}

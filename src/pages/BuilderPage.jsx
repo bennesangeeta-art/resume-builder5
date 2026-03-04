@@ -1,0 +1,392 @@
+import { useState } from 'react';
+import ResumePreview from '../components/ResumePreview';
+import './BuilderPage.css';
+
+const sampleData = {
+  personalInfo: {
+    name: 'John Doe',
+    email: 'john.doe@email.com',
+    phone: '(555) 123-4567',
+    location: 'San Francisco, CA'
+  },
+  summary: 'Experienced software engineer with 5+ years of experience in building scalable web applications. Passionate about creating clean, efficient code and delivering exceptional user experiences.',
+  education: [
+    {
+      degree: 'Bachelor of Science in Computer Science',
+      school: 'University of California, Berkeley',
+      year: '2018'
+    }
+  ],
+  experience: [
+    {
+      position: 'Senior Software Engineer',
+      company: 'Tech Company Inc.',
+      duration: '2020 - Present',
+      description: 'Led development of microservices architecture serving 1M+ users'
+    },
+    {
+      position: 'Software Engineer',
+      company: 'StartupXYZ',
+      duration: '2018 - 2020',
+      description: 'Built full-stack web applications using React and Node.js'
+    }
+  ],
+  projects: [
+    {
+      name: 'E-commerce Platform',
+      description: 'Built a complete e-commerce solution with payment integration'
+    }
+  ],
+  skills: ['JavaScript', 'React', 'Node.js', 'Python', 'AWS'],
+  links: {
+    github: 'github.com/johndoe',
+    linkedin: 'linkedin.com/in/johndoe'
+  }
+};
+
+function BuilderPage() {
+  const [resumeData, setResumeData] = useState({
+    personalInfo: {
+      name: '',
+      email: '',
+      phone: '',
+      location: ''
+    },
+    summary: '',
+    education: [],
+    experience: [],
+    projects: [],
+    skills: [],
+    links: {
+      github: '',
+      linkedin: ''
+    }
+  });
+
+  const handlePersonalInfoChange = (field, value) => {
+    setResumeData(prev => ({
+      ...prev,
+      personalInfo: {
+        ...prev.personalInfo,
+        [field]: value
+      }
+    }));
+  };
+
+  const handleLoadSampleData = () => {
+    setResumeData(sampleData);
+  };
+
+  const addEducation = () => {
+    setResumeData(prev => ({
+      ...prev,
+      education: [...prev.education, { degree: '', school: '', year: '' }]
+    }));
+  };
+
+  const updateEducation = (index, field, value) => {
+    const updated = resumeData.education.map((edu, i) => 
+      i === index ? { ...edu, [field]: value } : edu
+    );
+    setResumeData(prev => ({ ...prev, education: updated }));
+  };
+
+  const removeEducation = (index) => {
+    setResumeData(prev => ({
+      ...prev,
+      education: prev.education.filter((_, i) => i !== index)
+    }));
+  };
+
+  const addExperience = () => {
+    setResumeData(prev => ({
+      ...prev,
+      experience: [...prev.experience, { position: '', company: '', duration: '', description: '' }]
+    }));
+  };
+
+  const updateExperience = (index, field, value) => {
+    const updated = resumeData.experience.map((exp, i) => 
+      i === index ? { ...exp, [field]: value } : exp
+    );
+    setResumeData(prev => ({ ...prev, experience: updated }));
+  };
+
+  const removeExperience = (index) => {
+    setResumeData(prev => ({
+      ...prev,
+      experience: prev.experience.filter((_, i) => i !== index)
+    }));
+  };
+
+  const addProject = () => {
+    setResumeData(prev => ({
+      ...prev,
+      projects: [...prev.projects, { name: '', description: '' }]
+    }));
+  };
+
+  const updateProject = (index, field, value) => {
+    const updated = resumeData.projects.map((proj, i) => 
+      i === index ? { ...proj, [field]: value } : proj
+    );
+    setResumeData(prev => ({ ...prev, projects: updated }));
+  };
+
+  const removeProject = (index) => {
+    setResumeData(prev => ({
+      ...prev,
+      projects: prev.projects.filter((_, i) => i !== index)
+    }));
+  };
+
+  const handleSkillsChange = (value) => {
+    const skillsArray = value.split(',').map(s => s.trim()).filter(s => s);
+    setResumeData(prev => ({ ...prev, skills: skillsArray }));
+  };
+
+  return (
+    <div className="builder-page">
+      <div className="builder-container">
+        {/* Left Column - Form */}
+        <div className="form-column">
+          <div className="form-header">
+            <h2>Build Your Resume</h2>
+            <button className="sample-btn" onClick={handleLoadSampleData}>
+              Load Sample Data
+            </button>
+          </div>
+
+          {/* Personal Info */}
+          <section className="form-section">
+            <h3>Personal Information</h3>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  value={resumeData.personalInfo.name}
+                  onChange={(e) => handlePersonalInfoChange('name', e.target.value)}
+                  placeholder="John Doe"
+                />
+              </div>
+              <div className="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  value={resumeData.personalInfo.email}
+                  onChange={(e) => handlePersonalInfoChange('email', e.target.value)}
+                  placeholder="john@example.com"
+                />
+              </div>
+              <div className="form-group">
+                <label>Phone</label>
+                <input
+                  type="tel"
+                  value={resumeData.personalInfo.phone}
+                  onChange={(e) => handlePersonalInfoChange('phone', e.target.value)}
+                  placeholder="(555) 123-4567"
+                />
+              </div>
+              <div className="form-group">
+                <label>Location</label>
+                <input
+                  type="text"
+                  value={resumeData.personalInfo.location}
+                  onChange={(e) => handlePersonalInfoChange('location', e.target.value)}
+                  placeholder="San Francisco, CA"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Summary */}
+          <section className="form-section">
+            <h3>Summary</h3>
+            <textarea
+              value={resumeData.summary}
+              onChange={(e) => setResumeData(prev => ({ ...prev, summary: e.target.value }))}
+              placeholder="Write a brief professional summary..."
+              rows={4}
+            />
+          </section>
+
+          {/* Education */}
+          <section className="form-section">
+            <div className="section-header">
+              <h3>Education</h3>
+              <button className="add-btn" onClick={addEducation}>+ Add</button>
+            </div>
+            {resumeData.education.map((edu, index) => (
+              <div key={index} className="entry-card">
+                <div className="form-group">
+                  <label>Degree</label>
+                  <input
+                    type="text"
+                    value={edu.degree}
+                    onChange={(e) => updateEducation(index, 'degree', e.target.value)}
+                    placeholder="Bachelor of Science"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>School</label>
+                  <input
+                    type="text"
+                    value={edu.school}
+                    onChange={(e) => updateEducation(index, 'school', e.target.value)}
+                    placeholder="University Name"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Year</label>
+                  <input
+                    type="text"
+                    value={edu.year}
+                    onChange={(e) => updateEducation(index, 'year', e.target.value)}
+                    placeholder="2018"
+                  />
+                </div>
+                <button className="remove-btn" onClick={() => removeEducation(index)}>Remove</button>
+              </div>
+            ))}
+          </section>
+
+          {/* Experience */}
+          <section className="form-section">
+            <div className="section-header">
+              <h3>Experience</h3>
+              <button className="add-btn" onClick={addExperience}>+ Add</button>
+            </div>
+            {resumeData.experience.map((exp, index) => (
+              <div key={index} className="entry-card">
+                <div className="form-group">
+                  <label>Position</label>
+                  <input
+                    type="text"
+                    value={exp.position}
+                    onChange={(e) => updateExperience(index, 'position', e.target.value)}
+                    placeholder="Software Engineer"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Company</label>
+                  <input
+                    type="text"
+                    value={exp.company}
+                    onChange={(e) => updateExperience(index, 'company', e.target.value)}
+                    placeholder="Company Name"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Duration</label>
+                  <input
+                    type="text"
+                    value={exp.duration}
+                    onChange={(e) => updateExperience(index, 'duration', e.target.value)}
+                    placeholder="2020 - Present"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Description</label>
+                  <textarea
+                    value={exp.description}
+                    onChange={(e) => updateExperience(index, 'description', e.target.value)}
+                    placeholder="Describe your responsibilities..."
+                    rows={3}
+                  />
+                </div>
+                <button className="remove-btn" onClick={() => removeExperience(index)}>Remove</button>
+              </div>
+            ))}
+          </section>
+
+          {/* Projects */}
+          <section className="form-section">
+            <div className="section-header">
+              <h3>Projects</h3>
+              <button className="add-btn" onClick={addProject}>+ Add</button>
+            </div>
+            {resumeData.projects.map((proj, index) => (
+              <div key={index} className="entry-card">
+                <div className="form-group">
+                  <label>Project Name</label>
+                  <input
+                    type="text"
+                    value={proj.name}
+                    onChange={(e) => updateProject(index, 'name', e.target.value)}
+                    placeholder="Project Name"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Description</label>
+                  <textarea
+                    value={proj.description}
+                    onChange={(e) => updateProject(index, 'description', e.target.value)}
+                    placeholder="Project description..."
+                    rows={3}
+                  />
+                </div>
+                <button className="remove-btn" onClick={() => removeProject(index)}>Remove</button>
+              </div>
+            ))}
+          </section>
+
+          {/* Skills */}
+          <section className="form-section">
+            <h3>Skills</h3>
+            <input
+              type="text"
+              value={resumeData.skills.join(', ')}
+              onChange={(e) => handleSkillsChange(e.target.value)}
+              placeholder="JavaScript, React, Node.js, Python"
+            />
+            <p className="helper-text">Separate skills with commas</p>
+          </section>
+
+          {/* Links */}
+          <section className="form-section">
+            <h3>Links</h3>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>GitHub</label>
+                <input
+                  type="text"
+                  value={resumeData.links.github}
+                  onChange={(e) => setResumeData(prev => ({ 
+                    ...prev, 
+                    links: { ...prev.links, github: e.target.value } 
+                  }))}
+                  placeholder="github.com/username"
+                />
+              </div>
+              <div className="form-group">
+                <label>LinkedIn</label>
+                <input
+                  type="text"
+                  value={resumeData.links.linkedin}
+                  onChange={(e) => setResumeData(prev => ({ 
+                    ...prev, 
+                    links: { ...prev.links, linkedin: e.target.value } 
+                  }))}
+                  placeholder="linkedin.com/in/username"
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Right Column - Live Preview */}
+        <div className="preview-column">
+          <div className="preview-header">
+            <h3>Live Preview</h3>
+          </div>
+          <div className="preview-wrapper">
+            <ResumePreview data={resumeData} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default BuilderPage;
